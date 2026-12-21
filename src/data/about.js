@@ -72,8 +72,7 @@ export const skills = [
   { group: 'Development', items: ['HTML', 'CSS', 'JavaScript', 'React', 'C++', 'C#'] },
   {
     group: 'Tools',
-    // TODO(Linh): your CV also lists "VSS". Did you mean VS Code?
-    items: ['Figma', 'Adobe CC', 'Affinity', 'Blender', 'Unity', 'TouchDesigner', 'Arduino', 'Lens Studio', 'Reality Composer', 'Scenery', 'Miro'],
+    items: ['Figma', 'Adobe CC', 'Affinity', 'Blender', 'Unity', 'TouchDesigner', 'Arduino', 'Lens Studio', 'Reality Composer', 'Scenery', 'VS Code', 'Miro'],
   },
 ];
 
