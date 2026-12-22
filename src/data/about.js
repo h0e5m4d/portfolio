@@ -43,7 +43,7 @@ export const timeline = [
     org: 'DAAD-ISAP',
   },
   {
-    dates: '2023 – exp. 03/2028',
+    dates: '10/2023 – exp. 03/2028',
     title: 'B.A. Interface Design',
     org: 'University of Applied Sciences Potsdam',
   },
