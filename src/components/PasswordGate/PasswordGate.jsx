@@ -4,22 +4,18 @@ import { Link, useLocation } from 'react-router-dom';
 import { gate } from '../../data/gate.js';
 import styles from './PasswordGate.module.css';
 
-const STORAGE_KEY = 'preview-access';
-
 /*
   PasswordGate: wraps the whole site (see main.jsx). If the preview is
   locked and this visitor hasn't entered the password yet, it shows the
   password screen instead of the site.
 
-  After a correct password, the hash is saved in the browser, so the
-  visitor isn't asked again on this device. Saving the hash (not just
-  "true") means changing the password locks everyone out again.
+  "Unlocked" lives only in React state and is never saved in the browser.
+  Moving between pages keeps the site open, but opening it again (new
+  visit, new tab or reload) starts fresh and asks for the password.
 */
 export default function PasswordGate({ children }) {
   const { pathname } = useLocation();
-  const [unlocked, setUnlocked] = useState(
-    () => !gate.enabled || readSaved() === gate.passwordHash,
-  );
+  const [unlocked, setUnlocked] = useState(!gate.enabled);
 
   const isOpenPath = gate.openPaths.some((path) => pathname.startsWith(path));
   if (unlocked || isOpenPath) return children;
@@ -55,7 +51,6 @@ function GateScreen({ onUnlock }) {
       return;
     }
     if (hash === gate.passwordHash) {
-      save(hash);
       onUnlock();
     } else {
       setError('Wrong password, try again');
@@ -124,20 +119,4 @@ async function sha256(text) {
   const bytes = new TextEncoder().encode(text);
   const digest = await window.crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function readSaved() {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function save(hash) {
-  try {
-    localStorage.setItem(STORAGE_KEY, hash);
-  } catch {
-    /* storage blocked: they'll just be asked again next visit */
-  }
 }
