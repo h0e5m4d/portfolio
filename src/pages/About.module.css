@@ -26,14 +26,6 @@
   padding-top: var(--space-6);
 }
 
-.kicker {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-subtle);
-}
-
 .title {
   font-size: var(--text-2xl);
   font-weight: var(--weight-medium);
@@ -43,12 +35,20 @@
 
 .portrait {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
-  object-position: 45% 40%; /* keep the face in frame when cropped */
+  object-position: 45% 64%; /* keep the face in frame when cropped */
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
   margin-block: var(--space-2);
+}
+
+/* Wider screens: a flatter crop, so the photo doesn't fill the page.
+   A bigger first number makes it even flatter. */
+@media (min-width: 600px) {
+  .portrait {
+    aspect-ratio: 5 / 2;
+  }
 }
 
 .lead {

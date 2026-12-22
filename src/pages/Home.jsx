@@ -11,6 +11,7 @@ import MusicWidget from '../components/widgets/MusicWidget.jsx';
 import TypeWidget from '../components/widgets/TypeWidget.jsx';
 import FilmWidget from '../components/widgets/FilmWidget.jsx';
 import CurrentlyWidget from '../components/widgets/CurrentlyWidget.jsx';
+import Kicker from '../components/Kicker/Kicker.jsx';
 import BackToTop from '../components/BackToTop/BackToTop.jsx';
 import styles from './Home.module.css';
 
@@ -34,9 +35,7 @@ export default function Home() {
     <div className={styles.home}>
       {/* 1. Hello */}
       <section className={styles.hero}>
-        <p className={styles.kicker}>
-          <span aria-hidden="true">⁑</span> Hello/
-        </p>
+        <Kicker>Hello</Kicker>
         <h1 className={styles.headline}>
           <Greeting greetings={greetings} />, I’m {hero.name}.
         </h1>

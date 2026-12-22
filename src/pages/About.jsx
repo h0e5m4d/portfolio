@@ -10,6 +10,7 @@ import {
 } from '../data/about.js';
 import { site } from '../data/site.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import Kicker from '../components/Kicker/Kicker.jsx';
 import BackToTop from '../components/BackToTop/BackToTop.jsx';
 import styles from './About.module.css';
 
@@ -32,9 +33,7 @@ export default function About() {
     <div className={styles.about}>
       {/* 1. Intro */}
       <section className={styles.intro}>
-        <p className={styles.kicker}>
-          <span aria-hidden="true">⁑</span> About/
-        </p>
+        <Kicker>About</Kicker>
         <h1 className={styles.title}>Nice to meet you.</h1>
         <img
           src={portraitImage.src}

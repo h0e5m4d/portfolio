@@ -5,6 +5,7 @@ import { getCaseStudy } from '../content/case-studies/index.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import BlockRenderer from '../components/blocks/BlockRenderer.jsx';
 import NextProject from '../components/NextProject/NextProject.jsx';
+import Kicker from '../components/Kicker/Kicker.jsx';
 import BackToTop from '../components/BackToTop/BackToTop.jsx';
 import NotFound from './NotFound.jsx';
 import styles from './CaseStudy.module.css';
@@ -53,6 +54,8 @@ export default function CaseStudy() {
         <Link to="/projects" className={styles.back}>
           <span aria-hidden="true">←</span> /Projects
         </Link>
+
+        <Kicker>Case study</Kicker>
 
         <ul className={styles.tags} aria-label="Disciplines">
           {project.disciplines.map((d) => (

@@ -61,14 +61,6 @@
   padding-top: var(--space-6);
 }
 
-.kicker {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-subtle);
-}
-
 .headline {
   font-size: var(--text-2xl);
   font-weight: var(--weight-medium);
