@@ -43,7 +43,7 @@ export const timeline = [
     org: 'DAAD-ISAP',
   },
   {
-    dates: '2023 – exp. 03/2028', // TODO(Linh): CV says exp. 2027, which is right?
+    dates: '2023 – exp. 03/2028',
     title: 'B.A. Interface Design',
     org: 'University of Applied Sciences Potsdam',
   },
@@ -72,8 +72,7 @@ export const skills = [
   { group: 'Development', items: ['HTML', 'CSS', 'JavaScript', 'React', 'C++', 'C#'] },
   {
     group: 'Tools',
-    // TODO(Linh): your CV also lists "VSS". Did you mean VS Code?
-    items: ['Figma', 'Adobe CC', 'Affinity', 'Blender', 'Unity', 'TouchDesigner', 'Arduino', 'Lens Studio', 'Reality Composer', 'Scenery', 'Miro'],
+    items: ['Figma', 'Adobe CC', 'Affinity', 'Blender', 'Unity', 'TouchDesigner', 'Arduino', 'Lens Studio', 'Reality Composer', 'Scenery', 'VS Code', 'Miro'],
   },
 ];
 

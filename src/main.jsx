@@ -16,6 +16,7 @@ import './styles/tokens.css';
 import './styles/global.css';
 
 import App from './App.jsx';
+import PasswordGate from './components/PasswordGate/PasswordGate.jsx';
 
 // BrowserRouter gives us real URLs (/about, /projects/smartbroker)
 // and lets the back/forward buttons work.
@@ -23,7 +24,11 @@ import App from './App.jsx';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      {/* While the preview is private, this shows the password screen
+          first (switch it off in src/data/gate.js). */}
+      <PasswordGate>
+        <App />
+      </PasswordGate>
     </BrowserRouter>
   </StrictMode>,
 );
