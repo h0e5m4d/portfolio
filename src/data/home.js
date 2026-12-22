@@ -62,6 +62,6 @@ export const filmPhotos = [
 // "Currently" widget.
 export const currently = [
   { label: 'Exchange', value: 'Interaction Design, NTUT Taipei', detail: 'until 01/2027' },
-  { label: 'Studying', value: 'B.A. Interface Design, FH Potsdam', detail: 'until 03/2028' },
+  { label: 'Studying', value: 'BA Interface Design, FH Potsdam', detail: 'until 03/2028' },
   { label: 'Learning', value: 'Mandarin (Traditional), React', detail: 'every day' },
 ];

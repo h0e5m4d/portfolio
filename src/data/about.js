@@ -34,45 +34,80 @@ export const facts = [
 export const timeline = [
   {
     dates: '09/2026 – 01/2027',
-    title: 'Exchange Semester, Interaction Design',
-    org: 'National Taipei University of Technology',
+    title: 'Interaction Design, Exchange Semester',
+    org: '國立臺北科技大學 National Taipei University of Technology',
   },
   {
-    dates: '09/2026 – 01/2027',
+    dates: '09/2026',
     title: 'Full Scholarship',
     org: 'DAAD-ISAP',
   },
   {
-    dates: '10/2023 – exp. 03/2028',
-    title: 'B.A. Interface Design',
+    dates: '10/2023 – 03/2028',
+    title: 'BA Interface Design',
     org: 'University of Applied Sciences Potsdam',
   },
   {
     dates: '05/2023 – 08/2023',
     title: 'Design Intern',
-    org: 'Fuenfwerken Design, Berlin',
-    detail: 'Vector illustration for EY’s Tax & Law magazine, workshop for the City of Potsdam’s rebranding, research and moodboards for UX/UI and brand concepts.',
-  },
-  {
-    dates: '2022',
-    title: 'Abitur',
-    org: 'Johann-Gottfried-Herder-Gymnasium',
+    org: 'Fuenfwerken Design',
+    detail:
+      'Created vector illustrations for Ernst & Young’s Tax & Law magazine, helped prepare and run a workshop for the City of Potsdam’s rebranding, ran benchmark research and built digital moodboards for UX/UI and brand concepts, accompanied and documented interviews, and designed print items.',
   },
 ];
 
+// Same groups and order as the CV (public/resume.pdf). When the CV
+// changes, update these too.
 export const skills = [
   {
-    group: 'UX & Research',
-    items: ['User interviews', 'Usability testing', 'Journey mapping', 'Personas', 'Benchmark analysis', 'Heuristic evaluation'],
+    group: 'Research + Strategy',
+    items: [
+      'UX research',
+      'User interviews',
+      'Usability testing',
+      'Usability evaluation',
+      'Persona development',
+      'Journey mapping',
+      'Heuristic evaluation',
+      'Benchmark analysis',
+      'Workshop facilitation',
+    ],
   },
   {
     group: 'Design',
-    items: ['UI & interaction design', 'Design systems', 'Wireframing', 'Prototyping', 'Visual & brand design', 'Vector illustration'],
+    items: [
+      'UI & UX',
+      'Interaction',
+      'Design systems',
+      'Responsive design',
+      'Wireframing',
+      'Prototyping',
+      'Visual & brand',
+      'Vector',
+    ],
   },
-  { group: 'Development', items: ['HTML', 'CSS', 'JavaScript', 'React', 'C++', 'C#'] },
+  { group: 'Development', items: ['HTML', 'CSS', 'JS', 'C++'] },
   {
     group: 'Tools',
-    items: ['Figma', 'Adobe CC', 'Affinity', 'Blender', 'Unity', 'TouchDesigner', 'Arduino', 'Lens Studio', 'Reality Composer', 'Scenery', 'VS Code', 'Miro'],
+    items: [
+      'Figma',
+      'Illustrator',
+      'InDesign',
+      'Photoshop',
+      'Dimension',
+      'Premiere Pro',
+      'Affinity',
+      'Blender',
+      'Arduino IDE',
+      'Lens Studio',
+      'Reality Composer',
+      'Scenery',
+      'Unity',
+      'VS Code',
+      'Microsoft 365',
+      'iWork',
+      'Miro',
+    ],
   },
 ];
 

@@ -1,5 +1,6 @@
 import { imprint, privacy, lastUpdated } from '../data/legal.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import Kicker from '../components/Kicker/Kicker.jsx';
 import BackToTop from '../components/BackToTop/BackToTop.jsx';
 import styles from './Legal.module.css';
 
@@ -14,9 +15,7 @@ export default function Legal() {
   return (
     <div className={styles.legal}>
       <header className={styles.intro}>
-        <p className={styles.kicker}>
-          <span aria-hidden="true">⁑</span> Legal/
-        </p>
+        <Kicker>Legal</Kicker>
         <h1 className={styles.title}>Imprint &amp; Privacy</h1>
       </header>
 

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { archiveGroups, archiveIntro } from '../data/archive.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import Lightbox from '../components/Lightbox/Lightbox.jsx';
+import Kicker from '../components/Kicker/Kicker.jsx';
 import BackToTop from '../components/BackToTop/BackToTop.jsx';
 import styles from './Archive.module.css';
 
@@ -26,6 +27,7 @@ export default function Archive() {
   return (
     <div className={styles.archive}>
       <header className={styles.intro}>
+        <Kicker>Archive</Kicker>
         <h1 className={styles.title}>
           Archive
           <sup className={styles.total}>({String(allItems.length).padStart(2, '0')})</sup>

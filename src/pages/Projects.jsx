@@ -5,6 +5,7 @@ import { getDisciplines, getProjectsByDiscipline } from '../utils/projects.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import ProjectFilter from '../components/ProjectFilter/ProjectFilter.jsx';
 import ProjectCard from '../components/ProjectCard/ProjectCard.jsx';
+import Kicker from '../components/Kicker/Kicker.jsx';
 import BackToTop from '../components/BackToTop/BackToTop.jsx';
 import styles from './Projects.module.css';
 
@@ -38,6 +39,7 @@ export default function Projects() {
   return (
     <>
       <header className={styles.intro}>
+        <Kicker>Projects</Kicker>
         <h1 className={styles.title}>
           Projects
           <sup className={styles.total}>({String(projects.length).padStart(2, '0')})</sup>
