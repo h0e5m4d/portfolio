@@ -23,7 +23,8 @@ export default function Nav() {
   const root = (
     // `end` = only "active" on exactly "/", not on every page.
     <NavLink to="/" end className={styles.home}>
-      <span className={styles.logoMark} aria-hidden="true">
+      {/* data-logo-mark: where the opening screen's ⁑ lands (Loader/Intro.jsx) */}
+      <span className={styles.logoMark} data-logo-mark aria-hidden="true">
         ⁑
       </span>
       <span>TULINHTRAN</span>

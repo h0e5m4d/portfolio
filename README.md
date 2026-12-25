@@ -40,6 +40,8 @@ src/
 | Projects (cards, order, featured) | `src/data/projects.js` |
 | Homepage text, values, songs, film photos | `src/data/home.js` |
 | A case study | `src/content/case-studies/<slug>.js` |
+| Loading screen drawings | `src/components/Loader/shapes.js` |
+| Loading screen names | `src/data/pages.js` |
 | Publish a draft case study | `src/content/case-studies/index.js` |
 
 ## Styling rules

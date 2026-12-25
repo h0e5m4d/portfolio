@@ -90,7 +90,28 @@
   </head>
   <body>
     <!-- React renders the whole app inside this div. -->
-    <div id="root"></div>
+    <div id="root">
+      <!--
+        First loading screen: a turning ⁑ for slow connections, shown until
+        the JavaScript has arrived (React then replaces it). It waits
+        0.4s before appearing, so on a normal connection nobody sees it.
+      -->
+      <style>
+        .boot { position: fixed; inset: 0; margin: auto; width: 6rem; height: 6rem;
+          fill: none; stroke: var(--color-text); stroke-width: 6; stroke-linecap: round;
+          animation: boot-in 0.3s 0.4s backwards; }
+        .boot path { transform-box: fill-box; transform-origin: center;
+          animation: boot-turn 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+        .boot path + path { animation-direction: reverse; }
+        @keyframes boot-in { from { opacity: 0; } }
+        @keyframes boot-turn { to { transform: rotate(180deg); } }
+        @media (prefers-reduced-motion: reduce) { .boot path { animation: none; } }
+      </style>
+      <svg class="boot" viewBox="0 0 100 100" role="img" aria-label="Loading">
+        <path d="M50 11v28M37.9 18l24.2 14M37.9 32l24.2-14" />
+        <path d="M50 61v28M37.9 68l24.2 14M37.9 82l24.2-14" />
+      </svg>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

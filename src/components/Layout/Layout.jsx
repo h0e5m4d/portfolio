@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import Nav from '../Nav/Nav.jsx';
@@ -38,7 +38,12 @@ export default function Layout() {
       </header>
 
       <main id="main" className={styles.main}>
-        <Outlet />
+        {/* Suspense: what to show while a lazy page's file is downloading.
+            Nothing (null), because the loading screens cover that time.
+            It sits in here so the corners never disappear. */}
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <Footer className={styles.footer} />

@@ -1,0 +1,61 @@
+/* --u is one unit of the 100 × 100 canvas from shapes.js. */
+.strokes {
+  --size: 6rem;
+  --u: calc(var(--size) / 100);
+  --thick: calc(6 * var(--u));
+
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+}
+
+.stroke {
+  position: absolute;
+  top: calc(var(--thick) / -2);
+  left: 0;
+  width: calc(var(--length) * var(--u) + var(--thick));
+  height: var(--thick);
+  border-radius: var(--radius-full);
+  background-color: var(--color-text);
+  /* Move to the middle point, step back half the bar's own width, turn. */
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) translateX(-50%)
+    rotate(var(--angle));
+  transition:
+    transform 320ms var(--ease-out),
+    width 320ms var(--ease-out),
+    background-color 200ms linear;
+  /* Each stroke sets off a moment after the one before it. */
+  transition-delay: calc(var(--i) * 12ms);
+}
+
+/* The red detail. The ⁑ mark itself stays one colour. */
+.strokes:not([data-shape='mark']) .stroke:last-child {
+  background-color: var(--color-accent);
+}
+
+.strokes[data-enter='grow'] .stroke {
+  animation: grow 350ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 30ms);
+}
+
+.strokes[data-enter='morph'] .stroke {
+  animation: morph 480ms var(--ease-spring) backwards;
+  animation-delay: calc(90ms + var(--i) * 20ms);
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes morph {
+  from {
+    width: calc(var(--length-from) * var(--u) + var(--thick));
+    background-color: var(--color-text);
+    transform: translate(calc(var(--x-from) * var(--u)), calc(var(--y-from) * var(--u)))
+      translateX(-50%) rotate(var(--angle-from));
+  }
+}
