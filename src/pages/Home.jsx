@@ -27,7 +27,7 @@ import styles from './Home.module.css';
   in data/projects.js, and each widget is its own component.
 */
 export default function Home() {
-  usePageTitle(); // → "Tu Linh Tran — Product Design Student"
+  usePageTitle(); // → "Tu Linh Tran — Interface Design Student"
   const featured = getFeaturedProjects();
   const { copied, copy } = useCopyToClipboard();
 

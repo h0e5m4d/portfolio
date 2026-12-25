@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tu Linh Tran — Product Design Student</title>
+    <title>Tu Linh Tran — Interface Design Student</title>
     <meta
       name="description"
       content="Portfolio of Tu Linh Tran, interface design student working on UX/UI, HCI and research. Open for internships from April 2027."
@@ -39,6 +39,33 @@
       content="Tu Linh Tran, Interface Design Student, UX/UI and Research. Open for internships from April 2027."
     />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      Structured data: tells Google in its own format whose site this is,
+      and that "tulinhtran" and "Tu Linh Tran" are the same person.
+      Not visible on the page.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Tu Linh Tran",
+            "alternateName": "tulinhtran",
+            "url": "https://tulinhtran.com/"
+          },
+          {
+            "@type": "Person",
+            "name": "Tu Linh Tran",
+            "alternateName": "tulinhtran",
+            "url": "https://tulinhtran.com/",
+            "jobTitle": "Interface Design Student",
+            "sameAs": ["https://www.linkedin.com/in/tulinhtrann"]
+          }
+        ]
+      }
+    </script>
 
     <!--
       Theme script: runs BEFORE the page is drawn.
