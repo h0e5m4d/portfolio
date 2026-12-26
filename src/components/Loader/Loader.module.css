@@ -1,0 +1,102 @@
+/* ---------- Shared: drawing with a word below ---------- */
+
+.stack {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+.label,
+.hello {
+  min-height: 1.5em; /* keeps the drawing still while there's no word */
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+/* ---------- Between pages ----------
+   z-index 40: above the content, below the four corners (50). */
+
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-bg);
+  opacity: 0;
+  visibility: hidden;
+  /* Leaving: fade out, and only then switch to hidden. */
+  transition:
+    opacity 280ms linear,
+    visibility 0s 280ms;
+}
+
+.page[data-active='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 140ms linear;
+}
+
+.slash {
+  color: var(--color-accent);
+}
+
+/* The name types itself, letter by letter. */
+.letter {
+  animation: type 1ms linear backwards;
+  animation-delay: calc(120ms + var(--i) * 22ms);
+}
+
+@keyframes type {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Opening screen: above everything ---------- */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+}
+
+/* The background is its own layer, so it can fade while the mark flies. */
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-bg);
+  transition: opacity 400ms linear 200ms;
+}
+
+.intro[data-flying='true']::before {
+  opacity: 0;
+}
+
+.drawing {
+  transition: transform 650ms cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.hello {
+  animation: hello 260ms var(--ease-out) backwards;
+  transition: opacity 150ms linear;
+}
+
+.intro[data-flying='true'] .hello {
+  opacity: 0;
+}
+
+@keyframes hello {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
